@@ -9,12 +9,17 @@ This module has functions that are used in the other modules to keep methods acc
 <h3>build.py<h3/>  
 
 This module handles the configuration, build, collection, and copy of data.  
-`BuildConfig(sample)` is the function that configures and builds the project, as well as building and running the asset processor. This function builds AssetProcessorBatch instead of the GUI version of the Asset Processor.  
-`CollectData(sample)` runs the script that is specified in the “cmd_param” of the specified project. This function expects that the script being run has the ability to take registry settings. If this is not the case no data will be collected. It is ideal that the `frametime.sa.lua` script in `O3DE/AutomatedTesting/Assets/AutomatedTestScripts` be used.  At present the function does not error out if data fails to be collected in order to bypass an issue where a test script crashes on completion. If you are using a script that does not have this behavior, the code to ensure the script exits on error can be uncommented.   
-`Build(cleanAssets, cleanBuild, build, update, collect, settings)` is the function that handles all these features together and executes which features the user desires. 
+`BuildConfigProjectCentric(sample, ignoreerrors)` is the function that configures and builds the project, as well as building and running the asset processor. This function builds AssetProcessorBatch instead of the GUI version of the Asset Processor.  
+`CollectData(sample, ignoreerrors)` runs the script that is specified in the “cmd_param” of the specified project. This function expects that the script being run has the ability to take registry settings. If this is not the case no data will be collected. It is ideal that the `frametime.sa.lua` script in `O3DE/AutomatedTesting/Assets/AutomatedTestScripts` be used.  At present the function does not error out if data fails to be collected in order to bypass an issue where a test script crashes on completion. If you are using a script that does not have this behavior, the code to ensure the script exits on error can be uncommented.   
+`Build(cleanAssets, cleanBuild, build, settings, ignoreerrors, enginecentric)` is the function that handles all these features together and executes which features the user desires. 
 
 <h3>graph.py<h3/>  
 
 This module handles the graphing functionality. It currently saves all graph images as a .jpg  
 `HistOfSingleTest(sample, row)` is the function that creates a histogram given a dataset.  
 `DataOverTime(sample, fps)` is the function that graphs multiple datasets over time to track progress and patterns over time. The second parameter fps in this function should only be used when the data in question is frame times, and the output graph wanted is a frames per second graph. Based on the fps value the function recalculates the numerical values before graphing. The labels and titles for this graph are also hard coded, so if this graphing feature is being used for something other than its intended purpose, these strings should be changed.
+
+<h3> clone.py <h3/>
+
+This module handles git management. It has functions to clone, update, switch branches, and check if a repository exists. 
+`Manage(update)` is the main function in this script. By passing whether or not to update the repositories, the script will handle the necessary git management. 
